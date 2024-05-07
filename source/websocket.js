@@ -65,7 +65,7 @@ export class WebSocket extends EventEmitter {
   #closeCalled; #closeFrameSent; #closeFrameReceived; #closeCode; #closeReason
   #forcedTerminationTimeout
   /** Whether to send and receive messages as JSON. Buffer, ArrayBuffer, TypedArray, DataView or Blob will still be sent and received as binary messages though (where binaryType represent their type then). */
-  jsonMode
+  #jsonMode
 
   get isClient() {return this.#isClient}
   get isServer() {return this.#isServer}
@@ -79,10 +79,11 @@ export class WebSocket extends EventEmitter {
     this.#binaryType = value
     if (this.#protocolReader) this.#protocolReader.binaryType = this.#binaryType
   }
+  get jsonMode() {return this.#jsonMode}
   set jsonMode(on) {
-    this.jsonMode = on
-    if (this.#protocolReader) this.#protocolReader.jsonMode = this.jsonMode
-    if (this.#protocolWriter) this.#protocolWriter.jsonMode = this.jsonMode
+    this.#jsonMode = on
+    if (this.#protocolReader) this.#protocolReader.jsonMode = on
+    if (this.#protocolWriter) this.#protocolWriter.jsonMode = on
   }
   get readyStateAsString() {
     switch (this.#readyState) {
@@ -376,7 +377,7 @@ export class WebSocket extends EventEmitter {
       config: this.config,
       isClient: this.#isClient,
       binaryType: this.#binaryType,
-      jsonMode: this.jsonMode,
+      jsonMode: this.#jsonMode,
       messageHandler: this.#messageHandler.bind(this),
       pingHandler: this.#receivePing.bind(this),
       pongHandler: this.#receivePong.bind(this),

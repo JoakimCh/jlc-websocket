@@ -72,7 +72,7 @@ export class ProtocolWriter {
   }
 
   async send(data, allowCompression) {
-    const typeError = 'Data sent with message() must either be a String, Buffer, ArrayBuffer, TypedArray, DataView or Blob.'
+    const typeError = 'Data sent with send() must either be a String, Buffer, ArrayBuffer, TypedArray, DataView or Blob.'
     let isString = typeof data == 'string'
     if (isString) {
       if (this.jsonMode) data = JSON.stringify(data)
